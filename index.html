@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+
+body{
+  background:linear-gradient(135deg,#1e3c72,#2a5298);
+  color:white;
+  overflow-x:hidden;
+  transition:1s;
+}
+
+/* Snow */
+.snow{
+  position:fixed;
+  top:-10px;
+  width:6px;height:6px;
+  background:white;border-radius:50%;
+  pointer-events:none;
+  animation:snowfall linear infinite;
+}
+@keyframes snowfall{
+  0%{transform:translateY(0);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(110vh);opacity:0;}
+}
+
+/* Sections */
+section{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+}
+
+/* Glass Card */
+.card{
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.08);
+  padding:50px;
+  border-radius:25px;
+  max-width:700px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.5);
+}
+
+h1{font-size:42px;margin-bottom:20px;}
+p{font-size:18px;line-height:1.8;}
+
+button{
+  margin-top:30px;
+  padding:12px 30px;
+  border:none;border-radius:30px;
+  font-size:16px;cursor:pointer;
+  transition:0.3s;
+}
+
+.primary{background:white;color:#2a5298;}
+.secondary{background:#ff4e78;color:white;position:relative;}
+
+button:hover{transform:scale(1.08);}
+
+/* Final Section */
+.final{
+  background:radial-gradient(circle,#ff758c,#ff7eb3);
+  flex-direction:column;
+}
+
+/* Glow text */
+.glow{
+  font-size:48px;
+  font-weight:600;
+  text-shadow:0 0 20px white;
+  animation:pulse 2s infinite alternate;
+}
+@keyframes pulse{
+  from{text-shadow:0 0 10px white;}
+  to{text-shadow:0 0 30px white;}
+}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  font-size:22px;
+  animation:float 4s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:0;}
+  30%{opacity:1;}
+  100%{transform:translateY(-20vh);opacity:0;}
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  animation:confettiFall linear infinite;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);}
+  100%{transform:translateY(110vh) rotate(720deg);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<section>
+  <div class="card">
+    <h1>Aeyyyy sunnn naaaa</h1>
+    <p>This is not dramatic.</p>
+    <p>ILOVEYOU no spaces, no.</p>
+    <button class="primary" onclick="next()">Keep Reading ❤️</button>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h1>I Find you mine,You're just mine.</h1>
+    <p>You're my calm way. The kind that stays.</p>
+    <p>Don't be distant!!! matt naa</p>
+    <button class="primary" onclick="next()">There’s More 💭</button>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h1>Aur bhi kitna kuch...</h1>
+    <p>Let us not stop at liking. Let us build something real.</p>
+    <button class="primary" onclick="showFinal()">Chale? 💖</button>
+  </div>
+</section>
+
+<section class="final" id="finalSection" style="display:none;">
+  <div>
+    <div class="glow">Will You Be Mine Forever? 💍</div>
+    <p style="margin-top:20px;font-size:20px;">
+      Not just for today. But for forever.
+    </p>
+
+    <button class="primary" onclick="yesClicked()">YES 💖</button>
+    <button class="secondary" id="noBtn">NO 🙈</button>
+  </div>
+</section>
+
+<script>
+
+/* Scroll */
+function next(){
+  window.scrollBy({top:window.innerHeight,behavior:"smooth"});
+}
+
+function showFinal(){
+  document.getElementById("finalSection").style.display="flex";
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+
+/* YES CLICKED */
+function yesClicked(){
+  document.body.style.background="radial-gradient(circle,#ff1e56,#ff4e78)";
+  document.getElementById("music").play();
+
+  document.getElementById("finalSection").innerHTML=`
+    <div class="glow">Motki says YES 💖</div>
+    <p style="margin-top:20px;font-size:22px;">
+      My Love… Babyyyyy
+      we build us.
+      Something lasting.
+      Something forever. Tujhsa aur thoda aur tujhsa hi 💍
+    </p>
+  `;
+
+  spawnHearts();
+  spawnConfetti();
+}
+
+/* NO escapes */
+const noBtn=document.getElementById("noBtn");
+function moveNo(){
+  const x=Math.random()*200-100;
+  const y=Math.random()*150-75;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",function(e){
+  e.preventDefault();
+  moveNo();
+});
+
+/* Hearts */
+function spawnHearts(){
+  for(let i=0;i<60;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.animationDuration=(Math.random()*2+3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  }
+}
+
+/* Confetti */
+function spawnConfetti(){
+  for(let i=0;i<80;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+/* Snow */
+function createSnow(){
+  const snow=document.createElement("div");
+  snow.className="snow";
+  snow.style.left=Math.random()*window.innerWidth+"px";
+  snow.style.animationDuration=(Math.random()*4+3)+"s";
+  document.body.appendChild(snow);
+  setTimeout(()=>snow.remove(),7000);
+}
+setInterval(createSnow,120);
+
+</script>
+
+</body>
+</html>
